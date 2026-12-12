@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidecore TD - Feedback</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; color: #1d2430;
+         background: #ffffff; max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.8em; margin-bottom: 0.4em; }
+  label { display: block; margin-top: 18px; font-weight: 600; }
+  label small, .note { font-weight: normal; color: #4a5568; font-size: 0.85em; }
+  select, textarea, input[type=text] { display: block; width: 100%; box-sizing: border-box; margin-top: 6px;
+         padding: 10px 12px; border: 1px solid #c3ccd6; border-radius: 6px; font: inherit; }
+  textarea { min-height: 160px; resize: vertical; }
+  .context { margin-top: 18px; padding: 10px 12px; background: #f1f5f9; border-radius: 6px; font-size: 0.9em; }
+  .context label { display: inline; margin: 0; font-weight: normal; }
+  .hp { position: absolute; left: -9999px; }
+  button { margin-top: 22px; padding: 12px 28px; border: 0; border-radius: 6px; background: #1f6fb2; color: #fff;
+           font: inherit; font-size: 1.1em; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #result { margin-top: 18px; font-weight: 600; }
+  a { color: #1f6fb2; }
+</style>
+</head>
+<body>
+<h1>Feedback</h1>
+<p>Found a bug, have an idea, or think a level is unfair? Tell us here. We read every message.</p>
+
+<form id="form">
+  <label for="category">What is it about?</label>
+  <select id="category" name="category">
+    <option value="bug">Something is broken (bug)</option>
+    <option value="idea">An idea or a wish</option>
+    <option value="balance">Too hard / too easy (balance)</option>
+    <option value="other" selected>Something else</option>
+  </select>
+
+  <label for="message">Your message</label>
+  <textarea id="message" name="message" maxlength="2000" required></textarea>
+
+  <label for="contact">How can we answer you? <small>(optional: an email address or a name; leave it empty to stay anonymous)</small></label>
+  <input type="text" id="contact" name="contact" maxlength="200" autocomplete="off">
+
+  <div class="context" id="contextBox" hidden>
+    <input type="checkbox" id="withContext" checked>
+    <label for="withContext">Send these game details too: <span id="contextText"></span></label>
+  </div>
+
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit" id="send">Send</button>
+  <p id="result" role="status"></p>
+</form>
+
+<p class="note">What we keep and why: see the <a href="privacy.html">Privacy Policy</a> (section "Feedback").
+You can also write to <a href="mailto:tdtidecore@gmail.com">tdtidecore@gmail.com</a>.</p>
+
+<script>
+// The Google Apps Script web app that stores the messages (Tools/feedback/receiver.gs in the game's repository).
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyDD5g9Xy5XLqQvU8EjlrrHvGiwSlLFx5-ofX8cWE6bMhyNsHe8g0DEXDIk4cn_MPgh/exec';
+const q = new URLSearchParams(location.search);
+const ctx = {};
+['build', 'ver', 'device', 'where'].forEach(k => { const v = (q.get(k) || '').slice(0, 120); if (v) ctx[k] = v; });
+if (Object.keys(ctx).length) {
+  document.getElementById('contextText').textContent =
+    [ctx.build && 'build ' + ctx.build + (ctx.ver ? ' (' + ctx.ver + ')' : ''), ctx.device, ctx.where].filter(Boolean).join(' | ');
+  document.getElementById('contextBox').hidden = false;
+}
+const form = document.getElementById('form'), send = document.getElementById('send'), result = document.getElementById('result');
+form.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const body = new URLSearchParams(new FormData(form));
+  if (document.getElementById('withContext').checked) Object.entries(ctx).forEach(([k, v]) => body.set(k, v));
+  send.disabled = true;
+  result.textContent = 'Sending...';
+  try {
+    if (!ENDPOINT) throw new Error('no endpoint yet');
+    const r = await fetch(ENDPOINT, { method: 'POST', body });
+    if (!r.ok || (await r.text()) !== 'ok') throw new Error('not stored');
+    form.reset();
+    form.querySelectorAll('select, textarea, input, button').forEach(el => el.disabled = true);
+    result.textContent = 'Thank you! Your message was sent. You can close this page and go back to the game.';
+  } catch (e) {
+    send.disabled = false;
+    result.textContent = 'Sorry, it could not be sent. Try again in a moment, or write to tdtidecore@gmail.com.';
+  }
+});
+</script>
+</body>
+</html>
