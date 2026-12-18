@@ -1,5 +1,21 @@
-:root{color-scheme:dark;font:18px/1.6 system-ui,sans-serif;background:#09192e;color:#eef5ff}
-main{max-width:42rem;margin:auto;padding:6vh 5vw}
-header,h2,a{color:#ffca23}header{font-weight:900;font-style:italic;letter-spacing:.04em}
-h1{font-size:clamp(2rem,7vw,3rem);line-height:1.12}h2{font-size:1.18rem;margin:2rem 0 .4rem}
-p{margin:.5rem 0}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #53667c}
+:root{color-scheme:dark;font:17px/1.62 system-ui,sans-serif;background:#081525;color:#e4edf7;--gold:#ffcc30}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#163554,transparent 36rem) no-repeat}
+main{width:min(100%,48rem);margin:auto;padding:2rem clamp(1.1rem,5vw,3rem) 4rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1.3rem;border-bottom:1px solid #38516d}
+header img{display:block;width:min(51vw,16rem)}
+a{color:var(--gold);text-underline-offset:.2em;overflow-wrap:anywhere}
+a:hover{color:white}a:focus-visible{outline:3px solid white;outline-offset:4px}
+h1,h2{color:white;line-height:1.16;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,6vw,3rem);margin:1.6rem 0 .7rem}
+h2{font-size:1.3rem;margin:2rem 0 .55rem}
+p{margin:.65rem 0}
+small,footer,header{font-size:.9rem;color:#b8cce1}
+nav{display:grid;gap:.8rem;margin:1.6rem 0}
+nav a{display:grid;grid-template-columns:1fr auto;align-items:center;background:#102842;border:1px solid #395574;border-radius:.75rem;padding:1rem 1.15rem;text-decoration:none}
+nav a:hover{background:#183857;border-color:var(--gold)}
+nav a:after{content:"→";grid-area:1/2/3/3;font-size:1.45rem;padding-left:.6rem}
+nav strong{font-size:1.1rem}
+footer{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;margin-top:2.5rem;padding-top:1.3rem;border-top:1px solid #38516d}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.6 system-ui,sans-serif;padding:1rem;background:#102842;border-radius:.75rem}
+@media(max-width:480px){main{padding-top:1.25rem}header{gap:.4rem}header a:last-child{font-size:.8rem}}
