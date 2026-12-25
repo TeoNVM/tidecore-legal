@@ -1,4 +1,4 @@
-Software by others in Unreal Engine, as built into ADVLean Motorcycle Simulator for Android
+﻿Software by others in Unreal Engine, as built into ADVLean Motorcycle Simulator for Android
 Licence texts as supplied with Unreal Engine 5.8. ADVLean credits: https://tdtidecore.com/advlean/notices
 
 - Android Open Source Project, iswspace implementation from Chromium project "android_tools"
